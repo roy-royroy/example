@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hachi Ju Hachi — Hero Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0a08; font-family: 'Zen Kaku Gothic New', sans-serif; }
+
+  .hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    filter: brightness(1.08) contrast(1.05) saturate(1.1);
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg,
+        rgba(8,6,4,0.88) 0%,
+        rgba(8,6,4,0.72) 28%,
+        rgba(8,6,4,0.35) 52%,
+        transparent 72%
+      ),
+      linear-gradient(180deg,
+        rgba(8,6,4,0.3) 0%,
+        transparent 30%,
+        transparent 70%,
+        rgba(8,6,4,0.5) 100%
+      );
+  }
+
+  .hero-content {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 6%;
+    max-width: 48%;
+  }
+
+  .kanji {
+    font-size: 15px;
+    letter-spacing: 6px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4.5vw, 64px);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(14px, 1.8vw, 22px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero-desc {
+    font-size: clamp(13px, 1.2vw, 16px);
+    color: rgba(255,255,255,0.78);
+    line-height: 1.7;
+    max-width: 400px;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 12px 32px;
+    background: #c8a96e;
+    color: #0a0a08;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+  .btn-primary:hover { background: #d4b87a; }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 12px 32px;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.25);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+  .accent-line {
+    width: 48px;
+    height: 1px;
+    background: #c8a96e;
+    margin-bottom: 20px;
+  }
+
+  .nav {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 6%;
+    z-index: 10;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #fff;
+    letter-spacing: 2px;
+  }
+  .nav-logo span {
+    color: #c8a96e;
+    font-weight: 300;
+    font-size: 14px;
+    margin-left: 8px;
+    letter-spacing: 4px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: #c8a96e; }
+
+  .label {
+    font-size: 11px;
+    text-align: center;
+    color: #666;
+    padding: 16px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <img class="hero-img" src="hachihero.png" alt="Hachi Ju Hachi interior">
+  <div class="hero-overlay"></div>
+
+  <nav class="nav">
+    <div class="nav-logo">八十八 <span>HACHI JU HACHI</span></div>
+    <ul class="nav-links">
+      <li><a href="#">Menu</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Gallery</a></li>
+      <li><a href="#">Reservations</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-content">
+    <div class="kanji">日本料理</div>
+    <h1 class="hero-title">Hachi Ju Hachi</h1>
+    <p class="hero-subtitle">Japanese Cuisine</p>
+    <div class="accent-line"></div>
+    <p class="hero-desc">Authentic Japanese flavors crafted with care. From A5 wagyu sukiyaki to omakase courses, every dish tells a story of tradition and artistry.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Reserve a Table</a>
+      <a href="#" class="btn-secondary">View Menu</a>
+    </div>
+  </div>
+</div>
+
+<p class="label">Hero section preview — 1920×1080 aspect ratio</p>
+
+</body>
+</html>
